@@ -49,50 +49,50 @@
     "text": "Other AI use, if any\n\nAI was used primarily to help our group setup and use GitHub. It was also used to debug our code as we first started working with our very large dataset."
   },
   {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html",
+    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html",
+    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html",
     "title": "AI Use and Verification",
     "section": "",
     "text": "This page is a work log, not a second report. Short bullets are welcome. It is separate from the final case study and does not count toward the 750 to 1,000 word range."
   },
   {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#starting-point",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#starting-point",
+    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#starting-point",
+    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#starting-point",
     "title": "AI Use and Verification",
     "section": "Starting point",
     "text": "Starting point\nAI system and date: ChatGPT 11/09/2026\nBefore using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.\nHow can we predict an employees Days Away from their job based on an injury? lm(formula = log1p(dafw_num_away) ~ factor(Size) + factor(establishment_type), data = data) Holding establishment size category constant, establishments classified as type 2 have an estimated 0.404 higher log(1 + days away) than establishments classified as type 1 (95% CI: 0.380 to 0.429). The model explains only approximately 0.35% of the variation in log-transformed days away from work (R² = 0.0035), suggesting that establishment size and type alone are insufficient to explain differences in lost workdays."
   },
   {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#substantive-prompts",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#substantive-prompts",
+    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#substantive-prompts",
+    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#substantive-prompts",
     "title": "AI Use and Verification",
     "section": "Substantive prompts",
     "text": "Substantive prompts\nPaste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.\nWe are working on a STAT 330 project looking at whether the size and type of a workplace establishment have a relationship with the number of days employees miss work due to injuries or illnesses.\nOur response variable is dafw_num_away, and our main predictors are establishment size and establishment type. We also plan to look at incident type, state, average number of employees, and total hours worked.\nFor our original analysis, we used multiple linear regression with a log transformation on days away from work. Our R-squared was 0.003475, which shows that our model explains very little of the variation in days away from work. One thing we noticed was that establishment type 2 had a higher estimated coefficient than type 1, and there seemed to be different patterns across establishment sizes and types.\nWe want to try using a random forest model to see if it can find patterns in our data that our original regression might have missed.\nCan you help us figure out how to create a random forest model in R using our dataset? We would also like to compare it with our original regression model using repeated cross-validation and RMSE. Explain how to interpret the results and suggest a way to show the comparison in our final project. Please don’t make up any results since we want to use our actual data."
   },
   {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#my-decisions",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#my-decisions",
+    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#my-decisions",
+    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#my-decisions",
     "title": "AI Use and Verification",
     "section": "My decisions",
     "text": "My decisions\n\nAccepted: Information on forest regressions as well as how to gather the analyses in Positron was helpful.\nChanged: ChatGPT recommended performing a repeated cross validation on the tree regression model. I believe it would likely complicate our project to perform that before selecting a model. We will perform a repeated cross validation after our model has been selected.\nRejected or corrected: Some advice regarding our project was incorrect due to lack of information of what we are including in our project and the data that our project is using.\n\nConnection to the final case study: Identify where the extension’s method and result appear on the final page and how they strengthen the course-based analysis.\nWe will"
   },
   {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#independent-verification",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#independent-verification",
+    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#independent-verification",
+    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#independent-verification",
     "title": "AI Use and Verification",
     "section": "Independent verification",
     "text": "Independent verification\n\nCheck and result: Replace with an official source, diagnostic, simulation, manual calculation, comparison with a known method, or another suitable check.\nCheck and result: Replace with a different check and what you learned.\n\nLink or cite verification sources where appropriate. A second AI response does not count as independent verification."
   },
   {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#remaining-limitation",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#remaining-limitation",
+    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#remaining-limitation",
+    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#remaining-limitation",
     "title": "AI Use and Verification",
     "section": "Remaining limitation",
     "text": "Remaining limitation"
   },
   {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#other-ai-use-if-any",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use.html#other-ai-use-if-any",
+    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#other-ai-use-if-any",
+    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#other-ai-use-if-any",
     "title": "AI Use and Verification",
     "section": "Other AI use, if any",
     "text": "Other AI use, if any\n\nAI was used primarily to help our group setup and use GitHub. It was also used to debug our code as we first started working with our very large dataset."
@@ -154,111 +154,6 @@
     "text": "Case Study"
   },
   {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/index.html",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/index.html",
-    "title": "Replace with a specific, informative title",
-    "section": "",
-    "text": "Narrative word count: Replace with a number from 750 to 1,000."
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/index.html#the-question",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/index.html#the-question",
-    "title": "Replace with a specific, informative title",
-    "section": "The question",
-    "text": "The question\nIn one or two short paragraphs, introduce the setting, audience, focused research question, data source, observational unit, response, important predictors, and one important data limitation. Lead with what makes the question worth answering."
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/index.html#what-the-baseline-shows",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/index.html#what-the-baseline-shows",
-    "title": "Replace with a specific, informative title",
-    "section": "What the baseline shows",
-    "text": "What the baseline shows\nDescribe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.\n\n# Load packages and data, document preparation, and fit the baseline.\n\n\n# Show a primary figure or table only if it helps answer the question."
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/index.html#going-beyond-the-baseline",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/index.html#going-beyond-the-baseline",
-    "title": "Replace with a specific, informative title",
-    "section": "Going beyond the baseline",
-    "text": "Going beyond the baseline\nUse two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.\n\nReplace with a question or finding\nPresent one method and its most useful evidence.\n\n# Analysis code for this part.\n\n\n\nReplace with another question or finding\nPresent a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.\n\n# Analysis code for this part."
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/index.html#a-new-direction-with-ai",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/index.html#a-new-direction-with-ai",
-    "title": "Replace with a specific, informative title",
-    "section": "A new direction with AI",
-    "text": "A new direction with AI\nExplain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.\n\n# Implement the verified extension or show its most useful result.\n\nDetails are in the AI-use record."
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/index.html#what-this-means",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/index.html#what-this-means",
-    "title": "Replace with a specific, informative title",
-    "section": "What this means",
-    "text": "What this means\nAnswer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them."
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/index.html#data-and-code",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/index.html#data-and-code",
-    "title": "Replace with a specific, informative title",
-    "section": "Data and code",
-    "text": "Data and code\n\nData: Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.\nRepository: Replace with your repository URL.\nAI-use record\nOther sources: Cite package documentation, articles, code, and other sources that materially informed the work."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Workplace Injury Report – Stat 330 Final Project",
-    "section": "",
-    "text": "Workplace Injury Report – Stat 330 Final Project\nEmmma Messenger, Salinda Tanner, Matthew Davis\n\n\nResearch Question\nCan we predict the number of days off from work or reassigned from workplace data?\n\n\nWork\nThere are a few things I want to do to clean the data: - Change ‘state’ to ‘regulation_level’ - Group by ‘establishment_id’ and sum the ‘dafw_num_away’ - Drop NA Values\nFirst thing I need to do is make a create a state dictionary for the different regions based on safety regulations.\n\nlibrary(tidyverse)\n\n── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.1.4     ✔ readr     2.1.6\n✔ forcats   1.0.1     ✔ stringr   1.6.0\n✔ ggplot2   4.0.1     ✔ tibble    3.3.1\n✔ lubridate 1.9.4     ✔ tidyr     1.3.2\n✔ purrr     1.2.1     \n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::filter() masks stats::filter()\n✖ dplyr::lag()    masks stats::lag()\nℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors\n\nfiltered_path &lt;- \"ITA_Case_Data_Filter.csv\"\ndata &lt;- read.csv(filtered_path)\n\nregulation_level &lt;- c(\n  # Category 1: Additional state-specific requirements\n  CA = 1, OR = 1, WA = 1, MN = 1,\n  # Category 2: Full OSHA state plans\n  AK = 2, AZ = 2, HI = 2, IN = 2, IA = 2,\n  KY = 2, MD = 2, MI = 2, NV = 2, NM = 2,\n  NC = 2, SC = 2, TN = 2, UT = 2, VT = 2,\n  VA = 2, WY = 2,\n  # Category 3: Public-sector-only state plans\n  CT = 3, IL = 3, ME = 3, MA = 3, NJ = 3, NY = 3,\n  # Category 4: Federal OSHA states\n  AL = 4, AR = 4, CO = 4, DE = 4, FL = 4,\n  GA = 4, ID = 4, KS = 4, LA = 4, MS = 4,\n  MO = 4, MT = 4, NE = 4, NH = 4, ND = 4,\n  OH = 4, OK = 4, PA = 4, RI = 4, SD = 4,\n  TX = 4, WV = 4, WI = 4\n)\n\ndata$regulation_level &lt;- regulation_level[data$state]\ndata$regulation_level &lt;- factor(\n    data$regulation_level, \n    levels = 1:4, \n    ordered = TRUE\n)\ndata$Size &lt;- factor(\n    data$Size, \n    levels = c(1, 21, 22, 3),\n    ordered = TRUE\n)\ndata$establishment_type &lt;- factor(\n    data$establishment_type, \n    levels = 1:3, # Private, State Gov't, Local Gov't\n    ordered = FALSE\n)\n\ndata_group = data |&gt; \n    group_by(establishment_ID, establishment_type, Size, total_hours_worked, regulation_level) |&gt; \n    summarise(total_dafw = sum (dafw_num_away))\n\n`summarise()` has grouped output by 'establishment_ID', 'establishment_type',\n'Size', 'total_hours_worked'. You can override using the `.groups` argument.\n\ndata_group &lt;- data_group |&gt; drop_na(establishment_type, total_dafw, total_hours_worked, regulation_level, Size)\n\nglimpse(data_group)\n\nRows: 60,419\nColumns: 6\nGroups: establishment_ID, establishment_type, Size, total_hours_worked [60,419]\n$ establishment_ID   &lt;int&gt; 41942, 41952, 41999, 42012, 42072, 42073, 42113, 42…\n$ establishment_type &lt;fct&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …\n$ Size               &lt;ord&gt; 22, 22, 22, 22, 22, 22, 3, 22, 3, 3, 3, 3, 1, 3, 22…\n$ total_hours_worked &lt;dbl&gt; 211588, 232111, 126528, 136602, 260864, 249720, 733…\n$ regulation_level   &lt;ord&gt; 4, 2, 4, 2, 4, 4, 4, 2, 4, 4, 3, 3, 4, 3, 4, 2, 1, …\n$ total_dafw         &lt;int&gt; 6, 0, 0, 87, 0, 8, 30, 4, 836, 337, 1, 6, 0, 554, 0…"
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html",
-    "title": "AI Use and Verification",
-    "section": "",
-    "text": "This page is a work log, not a second report. Short bullets are welcome. It is separate from the final case study and does not count toward the 750 to 1,000 word range."
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#starting-point",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#starting-point",
-    "title": "AI Use and Verification",
-    "section": "Starting point",
-    "text": "Starting point\nAI system and date: ChatGPT 11/09/2026\nBefore using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.\nHow can we predict an employees Days Away from their job based on an injury? lm(formula = log1p(dafw_num_away) ~ factor(Size) + factor(establishment_type), data = data) Holding establishment size category constant, establishments classified as type 2 have an estimated 0.404 higher log(1 + days away) than establishments classified as type 1 (95% CI: 0.380 to 0.429). The model explains only approximately 0.35% of the variation in log-transformed days away from work (R² = 0.0035), suggesting that establishment size and type alone are insufficient to explain differences in lost workdays."
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#substantive-prompts",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#substantive-prompts",
-    "title": "AI Use and Verification",
-    "section": "Substantive prompts",
-    "text": "Substantive prompts\nPaste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.\nWe are working on a STAT 330 project looking at whether the size and type of a workplace establishment have a relationship with the number of days employees miss work due to injuries or illnesses.\nOur response variable is dafw_num_away, and our main predictors are establishment size and establishment type. We also plan to look at incident type, state, average number of employees, and total hours worked.\nFor our original analysis, we used multiple linear regression with a log transformation on days away from work. Our R-squared was 0.003475, which shows that our model explains very little of the variation in days away from work. One thing we noticed was that establishment type 2 had a higher estimated coefficient than type 1, and there seemed to be different patterns across establishment sizes and types.\nWe want to try using a random forest model to see if it can find patterns in our data that our original regression might have missed.\nCan you help us figure out how to create a random forest model in R using our dataset? We would also like to compare it with our original regression model using repeated cross-validation and RMSE. Explain how to interpret the results and suggest a way to show the comparison in our final project. Please don’t make up any results since we want to use our actual data."
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#my-decisions",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#my-decisions",
-    "title": "AI Use and Verification",
-    "section": "My decisions",
-    "text": "My decisions\n\nAccepted: Information on forest regressions as well as how to gather the analyses in Positron was helpful.\nChanged: ChatGPT recommended performing a repeated cross validation on the tree regression model. I believe it would likely complicate our project to perform that before selecting a model. We will perform a repeated cross validation after our model has been selected.\nRejected or corrected: Some advice regarding our project was incorrect due to lack of information of what we are including in our project and the data that our project is using.\n\nConnection to the final case study: Identify where the extension’s method and result appear on the final page and how they strengthen the course-based analysis.\nWe will"
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#independent-verification",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#independent-verification",
-    "title": "AI Use and Verification",
-    "section": "Independent verification",
-    "text": "Independent verification\n\nCheck and result: Replace with an official source, diagnostic, simulation, manual calculation, comparison with a known method, or another suitable check.\nCheck and result: Replace with a different check and what you learned.\n\nLink or cite verification sources where appropriate. A second AI response does not count as independent verification."
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#remaining-limitation",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#remaining-limitation",
-    "title": "AI Use and Verification",
-    "section": "Remaining limitation",
-    "text": "Remaining limitation"
-  },
-  {
-    "objectID": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#other-ai-use-if-any",
-    "href": "STAT330_Portfolio_Project_Starter/portfolio/ai-use_dont_use.html#other-ai-use-if-any",
-    "title": "AI Use and Verification",
-    "section": "Other AI use, if any",
-    "text": "Other AI use, if any\n\nAI was used primarily to help our group setup and use GitHub. It was also used to debug our code as we first started working with our very large dataset."
-  },
-  {
     "objectID": "STAT330_Portfolio_Project_Starter/portfolio/index_dont_use.html",
     "href": "STAT330_Portfolio_Project_Starter/portfolio/index_dont_use.html",
     "title": "Replace with a specific, informative title",
@@ -306,5 +201,12 @@
     "title": "Replace with a specific, informative title",
     "section": "Data and code",
     "text": "Data and code\n\nData: Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.\nRepository: Replace with your repository URL.\nAI-use record\nOther sources: Cite package documentation, articles, code, and other sources that materially informed the work."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Workplace Injury Report – Stat 330 Final Project",
+    "section": "",
+    "text": "Workplace Injury Report – Stat 330 Final Project\nEmmma Messenger, Salinda Tanner, Matthew Davis\n\n\nResearch Question\nCan we predict the number of days off from work or reassigned from workplace data?\n\n\nWork\nThere are a few things I want to do to clean the data: - Change ‘state’ to ‘regulation_level’ - Group by ‘establishment_id’ and sum the ‘dafw_num_away’ - Drop NA Values\nFirst thing I need to do is make a create a state dictionary for the different regions based on safety regulations.\n\n\nShow code\nlibrary(tidyverse)\n\nfiltered_path &lt;- \"ITA_Case_Data_Filter.csv\"\ndata &lt;- read.csv(filtered_path)\n\nregulation_level &lt;- c(\n  # Category 1: Additional state-specific requirements\n  CA = 1, OR = 1, WA = 1, MN = 1,\n  # Category 2: Full OSHA state plans\n  AK = 2, AZ = 2, HI = 2, IN = 2, IA = 2,\n  KY = 2, MD = 2, MI = 2, NV = 2, NM = 2,\n  NC = 2, SC = 2, TN = 2, UT = 2, VT = 2,\n  VA = 2, WY = 2,\n  # Category 3: Public-sector-only state plans\n  CT = 3, IL = 3, ME = 3, MA = 3, NJ = 3, NY = 3,\n  # Category 4: Federal OSHA states\n  AL = 4, AR = 4, CO = 4, DE = 4, FL = 4,\n  GA = 4, ID = 4, KS = 4, LA = 4, MS = 4,\n  MO = 4, MT = 4, NE = 4, NH = 4, ND = 4,\n  OH = 4, OK = 4, PA = 4, RI = 4, SD = 4,\n  TX = 4, WV = 4, WI = 4\n)\n\ndata$regulation_level &lt;- regulation_level[data$state]\n\ndata &lt;- data |&gt; filter(Size != 2)\n\n# data$regulation_level &lt;- factor(\n#     data$regulation_level, \n#     levels = 1:4, \n#     ordered = TRUE\n# )\n# data$Size &lt;- factor(\n#     data$Size, \n#     levels = c(1, 21, 22, 3),\n#     ordered = TRUE\n# )\n# data$establishment_type &lt;- factor(\n#     data$establishment_type, \n#     levels = 1:3, # Private, State Gov't, Local Gov't\n#     ordered = FALSE\n# )\n\ndata_group = data |&gt; \n    group_by(establishment_ID, establishment_type, Size, total_hours_worked, regulation_level) |&gt; \n    summarise(total_dafw = sum (dafw_num_away))\n\ndata_group &lt;- data_group |&gt; drop_na(establishment_type, total_dafw, total_hours_worked, regulation_level, Size)\n\nglimpse(data_group)\n\n\nRows: 60,419\nColumns: 6\nGroups: establishment_ID, establishment_type, Size, total_hours_worked [60,419]\n$ establishment_ID   &lt;int&gt; 41942, 41952, 41999, 42012, 42072, 42073, 42113, 42…\n$ establishment_type &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …\n$ Size               &lt;int&gt; 22, 22, 22, 22, 22, 22, 3, 22, 3, 3, 3, 3, 1, 3, 22…\n$ total_hours_worked &lt;dbl&gt; 211588, 232111, 126528, 136602, 260864, 249720, 733…\n$ regulation_level   &lt;dbl&gt; 4, 2, 4, 2, 4, 4, 4, 2, 4, 4, 3, 3, 4, 3, 4, 2, 1, …\n$ total_dafw         &lt;int&gt; 6, 0, 0, 87, 0, 8, 30, 4, 836, 337, 1, 6, 0, 554, 0…\n\n\nNow I need to fit the model. We will use a linear model with a log transform on the response variable total_dafw (the summed total of each incident for an establishment in a year)\n\n\nShow code\ndata_fit &lt;- lm(\n    log1p(total_dafw) ~ total_hours_worked + factor(establishment_type) + factor(Size) + factor(regulation_level), \n    data_group\n    )\nsummary(data_fit)\n\n\n\nCall:\nlm(formula = log1p(total_dafw) ~ total_hours_worked + factor(establishment_type) + \n    factor(Size) + factor(regulation_level), data = data_group)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-4.7222 -1.8020 -0.2637  1.8348  7.1343 \n\nCoefficients:\n                              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)                  1.627e+00  5.356e-02  30.379  &lt; 2e-16 ***\ntotal_hours_worked           4.036e-10  2.651e-10   1.523    0.128    \nfactor(establishment_type)2  2.752e-01  4.856e-02   5.666 1.47e-08 ***\nfactor(establishment_type)3  1.515e-02  4.924e-02   0.308    0.758    \nfactor(Size)3                1.841e+00  5.256e-02  35.018  &lt; 2e-16 ***\nfactor(Size)21               2.304e-01  5.589e-02   4.122 3.77e-05 ***\nfactor(Size)22               7.203e-01  5.185e-02  13.893  &lt; 2e-16 ***\nfactor(regulation_level)2   -4.013e-01  2.593e-02 -15.477  &lt; 2e-16 ***\nfactor(regulation_level)3    4.811e-01  3.013e-02  15.970  &lt; 2e-16 ***\nfactor(regulation_level)4   -5.455e-01  2.433e-02 -22.418  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 2.102 on 60409 degrees of freedom\nMultiple R-squared:  0.1019,    Adjusted R-squared:  0.1018 \nF-statistic: 761.7 on 9 and 60409 DF,  p-value: &lt; 2.2e-16"
   }
 ]
