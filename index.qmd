@@ -57,22 +57,6 @@ data$regulation_level <- regulation_level[data$state]
 
 data <- data |> filter(Size != 2)
 
-# data$regulation_level <- factor(
-#     data$regulation_level, 
-#     levels = 1:4, 
-#     ordered = TRUE
-# )
-# data$Size <- factor(
-#     data$Size, 
-#     levels = c(1, 21, 22, 3),
-#     ordered = TRUE
-# )
-# data$establishment_type <- factor(
-#     data$establishment_type, 
-#     levels = 1:3, # Private, State Gov't, Local Gov't
-#     ordered = FALSE
-# )
-
 data_group = data |> 
     group_by(establishment_ID, establishment_type, Size, total_hours_worked, regulation_level) |> 
     summarise(total_dafw = sum (dafw_num_away))
@@ -86,8 +70,33 @@ Now I need to fit the model. We will use a linear model with a log transform on 
 
 ```{r}
 data_fit <- lm(
-    log1p(total_dafw) ~ total_hours_worked + factor(establishment_type) + factor(Size) + factor(regulation_level), 
+    log1p(total_dafw) ~ log1p(total_hours_worked) + factor(establishment_type) + factor(Size) + factor(regulation_level), 
     data_group
     )
 summary(data_fit)
+confint(data_fit)
+```
+
+Plots
+
+```{r}
+hist(log1p(data_group$total_hours_worked))
+```
+
+```{r}
+data_group |> ggplot(
+    aes(log1p(total_hours_worked), log1p(total_dafw), color = factor(establishment_type))) + 
+        geom_point(alpha = 0.8, size = 2)
+```
+
+```{r}
+data_group |> ggplot(
+    aes(log1p(total_hours_worked), log1p(total_dafw), color = factor(Size))) + 
+        geom_point(alpha = 0.5, size = 2)
+```
+
+```{r}
+data_group |> ggplot(
+    aes(log1p(total_hours_worked), log1p(total_dafw), color = factor(regulation_level))) + 
+        geom_point(alpha = 0.8, size = 2)
 ```
