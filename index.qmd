@@ -19,18 +19,36 @@ Emmma Messenger, Salinda Tanner, Matthew Davis
 
 Can we predict the number of days off from work or reassigned from workplace data? 
 
-# Work 
+---
+title: "Replace with a specific, informative title"
+subtitle: "Replace with one sentence that tells readers why the question matters"
+author: "Salinda Tanner, Emma Messenger, Matthew Davis"
+date: last-modified
+description: "Replace with a brief description for link previews."
+---
 
-There are a few things I want to do to clean the data: 
- - Change 'state' to 'regulation_level'
- - Group by 'establishment_id' and sum the 'dafw_num_away'
- - Drop NA Values
+**Narrative word count:** Replace with a number from 750 to 1,000.
 
-First thing I need to do is make a create a state dictionary for the different 
-regions based on safety regulations. 
+::: {.callout-tip}
+This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
+:::
+
+## The question
+
+**In one or two short paragraphs, introduce the setting, audience, focused research question, data source, observational unit, response, important predictors, and one important data limitation. Lead with what makes the question worth answering.**
+
+## What the baseline shows
+
+**Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
 
 ```{r}
+# Load packages and data, document preparation, and fit the baseline.
 library(tidyverse)
+library(knitr)
+library(ggplot2)
+library(patchwork)
+library(tidymodels)
+library(rlang)
 
 filtered_path <- "ITA_Case_Data_Filter.csv"
 data <- read.csv(filtered_path)
@@ -56,47 +74,258 @@ regulation_level <- c(
 data$regulation_level <- regulation_level[data$state]
 
 data <- data |> filter(Size != 2)
-
+head(data)
 data_group = data |> 
     group_by(establishment_ID, establishment_type, Size, total_hours_worked, regulation_level) |> 
-    summarise(total_dafw = sum (dafw_num_away))
+    summarise(total_dafw = sum (dafw_num_away), .groups = "drop")
 
 data_group <- data_group |> drop_na(establishment_type, total_dafw, total_hours_worked, regulation_level, Size)
 
-glimpse(data_group)
+# glimpse(data_group)
+
+base_model_dafw <- lm(total_dafw ~ total_hours_worked, data_group)
+summary(base_model_dafw)
 ```
 
-Now I need to fit the model. We will use a linear model with a log transform on the response variable total_dafw (the summed total of each incident for an establishment in a year)
+```{r}
+# Show a primary figure or table only if it helps answer the question.
+p1 <- data_group |> ggplot(
+    aes(total_hours_worked, total_dafw)) +
+    geom_point(alpha = 0.3, size = 1) + 
+    labs(title = "Total Hours Worked vs. Total Days Away From Work") + 
+    theme_minimal()
+p2 <- data_group |> ggplot(aes(total_dafw)) + 
+    geom_histogram() + 
+    labs(title = "Total Days Away From Work (Company Total)") + 
+    theme_minimal()
+p3 <- data_group |> ggplot(aes(total_hours_worked)) + 
+    geom_histogram() + 
+    labs(title = "Total Hours Worked (Company Total)") + 
+    theme_minimal()
+
+p1 / p2 / p3
+```
+
+## Going beyond the baseline
+
+**Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
+
+### Replace with another question or finding <!-- You can replace this, I just didn't know what to name it. -->
+
+### Log Transforms and Categorical Variables
+
+**Present one method and its most useful evidence.**
+
+Both total_dafw and total_hours_worked were very skewed left, so we did a log1p transform to fix this. 
+
+There are a lot of variables that could impact a company's injury rates, and injury outcomes, so we picked 
+some categories to regress our data on. 
+ - Company Size (20 or less, 20-99, 100-249, 250+)
+ - Company Type (Gov't, Local Gov't, Private)
+ - Regulation Level (States were assigned a Regulation Level 1-4 based on AI's analysis of their safety standards, generally in the groups: High Above OSHA, Above OSHA, OSHA, Below OSHA)
 
 ```{r}
-data_fit <- lm(
+# Analysis code for this part.
+full_model <- lm(
     log1p(total_dafw) ~ log1p(total_hours_worked) + factor(establishment_type) + factor(Size) + factor(regulation_level), 
     data_group
     )
-summary(data_fit)
-confint(data_fit)
+summary(full_model)
+confint(full_model)
+
+plot_data <- data_group |>
+  pivot_longer(
+    cols = c(Size, establishment_type, regulation_level),
+    names_to = "color_variable",
+    values_to = "color_group"
+  )
+
+plot_data |> ggplot(aes(log1p(total_hours_worked),log1p(total_dafw), color = factor(color_group))) +
+  geom_point(alpha = 0.5) +
+  facet_wrap(~color_variable, 
+  labeller = as_labeller(c(
+    establishment_type = "Establishment Type", 
+    regulation_level = "Regulation Level", 
+    Size = "Company Size"
+  ))) +
+  labs(title = "Total Hours Worked vs. Days Away From Work (log scale)")+
+  theme_minimal()
 ```
 
-Plots
+## Our Model
+
+$$
+\begin{aligned}
+\log(\text{Total Days Away From Work}_i) = 
+\beta_0& + \beta_1 \log(\text{TotalHoursWorked}_i)\\&
++ \beta_2 I(\text{EstablishmentType}_i = 2)\\&
++ \beta_3 I(\text{EstablishmentType}_i = 3)\\&
++ \beta_4 I(\text{Size}_i = 3)\\&
++ \beta_5 I(\text{Size}_i = 21)\\&
++ \beta_6 I(\text{Size}_i = 22)\\&
++ \beta_7 I(\text{RegulationLevel}_i = 2)\\&
++ \beta_8 I(\text{RegulationLevel}_i = 3)\\&
++ \beta_9 I(\text{RegulationLevel}_i = 4)\\&
+
+\end{aligned}
+$$
+
+### Replace with another question or finding
+
+### Categorical Variables
+
+**Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
+
+Cross Validation for better fitting 
 
 ```{r}
-hist(log1p(data_group$total_hours_worked))
+# Analysis code for this part.
+
+# log model
+mod1 <- lm(log1p(total_dafw) ~ log1p(total_hours_worked), data_group)
+
+# log and Size
+mod2 <- lm(log1p(total_dafw) ~ log1p(total_hours_worked) + factor(Size), data_group)
+
+# log and establishment type
+mod3 <- lm(log1p(total_dafw) ~ log1p(total_hours_worked) + factor(establishment_type), data_group)
+
+# log and regulation level
+mod4 <- lm(log1p(total_dafw) ~ log1p(total_hours_worked) + factor(regulation_level), data_group)
+
+# log, Size, establishment type
+mod5 <- lm(log1p(total_dafw) ~ log1p(total_hours_worked) + factor(Size) + factor(establishment_type), data_group)
+
+# log, Size, regulation level
+mod6 <- lm(log1p(total_dafw) ~ log1p(total_hours_worked) + factor(Size) + factor(regulation_level), data_group)
+
+# log, establishment type, regulation level
+mod7 <- lm(log1p(total_dafw) ~ log1p(total_hours_worked) + factor(establishment_type) + factor(regulation_level), data_group)
 ```
 
 ```{r}
-data_group |> ggplot(
-    aes(log1p(total_hours_worked), log1p(total_dafw), color = factor(establishment_type))) + 
-        geom_point(alpha = 0.8, size = 2)
+# full model
+full_model <- lm(
+    log1p(total_dafw) ~ log1p(total_hours_worked) + factor(establishment_type) + factor(Size) + factor(regulation_level), 
+    data_group
+    )
+
+folds <- rsample::vfold_cv(
+    data_group, 
+    v = 10, 
+    repeats = 5)
+
+fit_and_score <- function(split, formula_obj) {
+    train_d <- analysis(split)
+    test_d <- assessment(split)
+    fit <- lm(formula_obj, data = train_d)
+    prediction <- expm1(predict(fit, newdata = test_d))
+    # prediction <- predict(fit, newdata = test_d) THIS IS SOMETHING TO ASK THE TAS ABOUT
+    test_d |>
+        mutate(.pred = prediction) |>
+        rmse(truth = total_dafw, estimate = .pred) |>
+        pull(.estimate)
+    }
+
+cv_results <- folds |> 
+    mutate(
+        rmse_mod1 = map_dbl(splits, fit_and_score, formula_obj = formula(mod1)), # log model
+        rmse_mod2 = map_dbl(splits, fit_and_score, formula_obj = formula(mod2)), # log + Size
+        rmse_mod3 = map_dbl(splits, fit_and_score, formula_obj = formula(mod3)), # log + establishment type
+        rmse_mod4 = map_dbl(splits, fit_and_score, formula_obj = formula(mod4)), # log + regulation level 
+        rmse_mod5 = map_dbl(splits, fit_and_score, formula_obj = formula(mod5)), # log + Size + establishment type
+        rmse_mod6 = map_dbl(splits, fit_and_score, formula_obj = formula(mod6)), # log + Size + regulation level
+        rmse_mod7 = map_dbl(splits, fit_and_score, formula_obj = formula(mod7)), # log + establishment type + regulation level
+        rmse_full = map_dbl(splits, fit_and_score, formula_obj = formula(full_model))
+    )
+
+cv_results |>
+  summarise(across(starts_with("rmse_"), mean)) |>
+  kable(digits = 2)
 ```
 
 ```{r}
-data_group |> ggplot(
-    aes(log1p(total_hours_worked), log1p(total_dafw), color = factor(Size))) + 
-        geom_point(alpha = 0.5, size = 2)
+model_comparison <- tibble(
+    model = c("mod1", "mod2", "mod3", "mod4", "mod5","mod6", "mod7", "full_model"), 
+    adj_r2 = c(
+        summary(mod1)$adj.r.squared,
+        summary(mod2)$adj.r.squared,
+        summary(mod3)$adj.r.squared,
+        summary(mod4)$adj.r.squared,
+        summary(mod5)$adj.r.squared,
+        summary(mod6)$adj.r.squared,
+        summary(mod7)$adj.r.squared,
+        summary(full_model)$adj.r.squared
+    ), 
+
+    AIC = c(
+        AIC(mod1), AIC(mod2), AIC(mod3), AIC(mod4), AIC(mod5), AIC(mod6), AIC(mod7), AIC(full_model)
+    ), 
+
+    BIC = c(
+        BIC(mod1), BIC(mod2), BIC(mod3), BIC(mod4), BIC(mod5), BIC(mod6), BIC(mod7), BIC(full_model)
+    ), 
+
+    RMSE = c(
+        mean(cv_results$rmse_mod1), 
+        mean(cv_results$rmse_mod2), 
+        mean(cv_results$rmse_mod3), 
+        mean(cv_results$rmse_mod4), 
+        mean(cv_results$rmse_mod5), 
+        mean(cv_results$rmse_mod6),
+        mean(cv_results$rmse_mod7),
+        mean(cv_results$rmse_full)
+    ),
+
+    SD_RMSE = c(
+        sd(cv_results$rmse_mod1),
+        sd(cv_results$rmse_mod2),
+        sd(cv_results$rmse_mod3),
+        sd(cv_results$rmse_mod4),
+        sd(cv_results$rmse_mod5),
+        sd(cv_results$rmse_mod6),
+        sd(cv_results$rmse_mod7),
+        sd(cv_results$rmse_full)
+    )
+)
+
+model_comparison
+
+# cv_results |> ggplot(aes(x = ))
 ```
 
 ```{r}
-data_group |> ggplot(
-    aes(log1p(total_hours_worked), log1p(total_dafw), color = factor(regulation_level))) + 
-        geom_point(alpha = 0.8, size = 2)
+cv_long <- cv_results |> 
+    select(starts_with("rmse_")) |> 
+    pivot_longer(
+        cols = everything(), 
+        names_to = "model", 
+        values_to = "RMSE"
+    )
+
+
+cv_long |> ggplot(
+    aes(x = model, y = RMSE)) + 
+        geom_boxplot()
 ```
+
+## A new direction with AI
+
+**Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
+
+```{r}
+# Implement the verified extension or show its most useful result.
+```
+
+Details are in the [AI-use record](ai-use.qmd).
+
+## What this means
+
+**Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.**
+
+## Data and code
+
+- **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
+- **Repository:** Replace with your repository URL.
+- [AI-use record](ai-use.qmd)
+- **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
