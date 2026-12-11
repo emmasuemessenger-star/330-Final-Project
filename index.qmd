@@ -18,13 +18,14 @@ execute:
 ---
 
 
-**Narrative word count:** Replace with a number from 750 to 1,000.
+**Narrative word count:** 935
 
 
 
 ## The question
 
 Workplace injuries create large costs for businesses, employees and workers compensation insurance providers. Understanding what predictors influence the number of days employees miss work following an injury can be helpful for businesses and workers compensation providers to be able to predict costs. 
+OSHA's 2025 summary data set includes business level data for businesses throughout the United States, providing establishment type, size, regulatory environment and employee hours worked.  This data set does not provide data from every business, business size or industry in the United States. Some businesses are exempt from OSHA required record keeping. This includes small businesses, low-hazardous industries and some public-sector workplaces.
 The dataset contains establishment-level workplace injury and illness information reported to OSHA, including establishment type, size, total employee hours worked, and days away from work. However, the dataset does not represent every U.S. establishment because OSHA reporting requirements exclude certain employers and industries. Some businesses are exempt from OSHA required record keeping. This includes small businesses, low-hazardous industries and some public-sector workplaces.
 
 ## What the baseline shows
@@ -239,9 +240,8 @@ $$
 $$
 
 
-### Categorical Variables
+### Cross Validation for Better Fit
 
-Cross Validation for Better Fit
 
 ```{r}
 # Analysis code for this part.
