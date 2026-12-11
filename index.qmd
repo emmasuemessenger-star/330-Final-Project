@@ -1,4 +1,10 @@
+
 ---
+title: "Predicting Workplace Injury Severity: The Relationship Between OSHA Regulations and Days Away From Work"
+subtitle: "Examining how establishment characteristics and OSHA regulatory classifications relate to workplace days away from work."
+author: "Salinda Tanner, Emma Messenger, Matthew Davis"
+date: last-modified
+description: "A statistical analysis of workplace days away from work using OSHA establishment data."
 format:
   html:
     theme: cosmo
@@ -11,36 +17,18 @@ execute:
   message: false
 ---
 
-# Workplace Injury Report – Stat 330 Final Project
-
-Emmma Messenger, Salinda Tanner, Matthew Davis 
-
-# Research Question
-
-Can we predict the number of days off from work or reassigned from workplace data? 
-
----
-title: "Predicting Workplace Injury Severity: The Relationship Between OSHA Regulations and Days Away From Work"
-subtitle: "Understanding how OSHA regulatory environments and establishment characteristics relate to workplace injury severity can help businesses and insurance companies better assess workers' compensation risk and anticipate the potential costs associated with workplace injuries."
-author: "Salinda Tanner, Emma Messenger, Matthew Davis"
-date: last-modified
-description: "Replace with a brief description for link previews."
----
 
 **Narrative word count:** Replace with a number from 750 to 1,000.
 
-::: {.callout-tip}
-This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
-:::
+
 
 ## The question
 
 Workplace injuries create large costs for businesses, employees and workers compensation insurance providers. Understanding what predictors influence the number of days employees miss work following an injury can be helpful for businesses and workers compensation providers to be able to predict costs. 
-This data set (cite?) includes business level data for businesses throughout the United States (?), providing establishment type, size, regulatory environment and employee hours worked.  This data set does not provide data from every business, business size or industry in the United States. Some businesses are exempt from OSHA required record keeping. This includes small businesses, low-hazardous industries and some public-sector workplaces.
+The dataset contains establishment-level workplace injury and illness information reported to OSHA, including establishment type, size, total employee hours worked, and days away from work. However, the dataset does not represent every U.S. establishment because OSHA reporting requirements exclude certain employers and industries. Some businesses are exempt from OSHA required record keeping. This includes small businesses, low-hazardous industries and some public-sector workplaces.
 
 ## What the baseline shows
 
-**Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
 
 
 ```{r}
@@ -146,7 +134,6 @@ p1 / p2 / p3
 
 ## Going beyond the baseline
 
-**Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
 
 ### Log Transformations and Categorical Variables
@@ -158,7 +145,7 @@ There are a lot of variables that could impact a company's injury rates, and inj
 some categories to regress our data on. 
  - Company Size (20 or less, 20-99, 100-249, 250+)
  - Company Type (Gov't, Local Gov't, Private)
- - Regulation Level (States were assigned a Regulation Level 1-4 based on AI's analysis of their safety standards, generally in the groups: High Above OSHA, Above OSHA, OSHA, Below OSHA). More specifically, our regulatory categories were defined as the following:
+ - Regulatory classifications were assigned based on the type of OSHA regulatory program operating in each state. The four categories were: (1) states with additional state-specific requirements, (2) states with full OSHA-approved state plans, (3) states with public-sector-only state plans, and (4) states under federal OSHA jurisdiction. These categories represent differences in regulatory structure rather than a numerical ranking of regulatory strictness. More specifically, our regulatory categories were defined as the following:
 level 1 was states that have additional state-specific requirements which includes CA, OR, WA, MN. Level 2 is for states with full OSHA state plans which includes AK, AZ, HI, IN, IA, KY, MD, MI, NV, NM, NC, SC, TN, UT, VT, VA, WY. Level 3 states have public sector only state plans including CT, IL, ME, MA, NJ, NY. Level 4 is for states that only have federal OSHA state plans which includes AL, AR, CO, DE, FL, GA, ID, KS, LA, MS, MO, MT, NE, NH, ND, OH, OK, PA, RI, SD, TX, WV, WI. 
 
 
@@ -433,7 +420,6 @@ Details are in the [AI-use record](ai-use.qmd).
 
 ## What this means
 
-**Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.**
 
 The coefficient for regulation level 2, states with full OSHA state plans, is -0.41603. This indicates that establishments in this category have approximately 34.0% lower predicted days away from work than establishments in level 1 after controlling for the other variables.
 The coefficient for regulation level 3 is 0.47340. Establishments in level 3 states, those with public sector only plans, have approximately 60.5% higher predicted days away from work than establishments in level 1 states after controlling for the other variables.
@@ -441,7 +427,7 @@ The coefficient for regulation level 4 states is -0.56436.Establishments in leve
 All three of these coefficients are statistically significant at the 0.001 level. This suggests that regulatory classification is associated with differences in workplace injury outcomes. However, this does not establish that one regulatory level causes more or fewer injuries.
 It is interesting that only states with public sector only state OSHA plans have an increase in predicted number of days away from due to injury. It would have made sense that levels 2, 3 and 4 would all have an increase in predicted number of days away from work compared to the reference level, level 1, because of their strict state OSHA plans.
 
-All predictors appeared statistically significant when using our (what model?) except for type 3 size establishments when predicting the number of days away from work. 
+In the full multiple linear regression model using log-transformed days away from work, most predictors were statistically significant, with the exception of the establishment size category coded as 3 (250 or more employees).
 
 
 The results of the cross-validated RMSE and other model metrics show that the eight models have relatively similar RMSE values, indicating that their predictive accuracy is comparable. Model #6 and the full model perform best overall, with adjusted R-squared values of approximately 0.126. Model #6 has the lowest BIC and RMSE, while the full model has the lowest AIC. These results suggest that adding more variables provides some improvement in explanatory power, but does not dramatically improve predictive accuracy. Model #6 would be our model of choice due to its predictive power and simplicity. Model #6 includes the size of an establishment as well as the level of regulation the state the establishment is in, as predictors.
@@ -449,16 +435,16 @@ The results of the cross-validated RMSE and other model metrics show that the ei
 This model would be effective at predicting the number of days away from work a company will predict across the United States. It does not predict the likelihood of an individual employee experiencing days away from work.
 
 
+
 ## Data and code
 
-- **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
-- **Repository:** Replace with your repository URL.
-- [AI-use record](ai-use.qmd)
-- **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
+The data used in this analysis were obtained from the Occupational Safety and Health Administration (OSHA) Injury Tracking Application.
+
+- **Data Source:** [OSHA Injury Tracking Application](https://www.osha.gov/injuryreporting)
+- **Data Dictionary:** [OSHA Summary Data Dictionary](https://www.osha.gov/sites/default/files/summary_data_dictionary.pdf)
+- **GitHub Repository:** [STAT 330 Final Project](https://github.com/emmasuemessenger-star/330-Final-Project)
+- **AI Use Documentation:** [AI Use Record](ai_use.qmd)
 
 
 
-Column Header | Column Header 2 | Name
----|---|---
-Hello | Hello | Matthew 
 
