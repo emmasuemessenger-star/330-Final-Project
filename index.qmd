@@ -24,23 +24,19 @@ title: "Predicting Workplace Injury Severity: The Relationship Between OSHA Regu
 subtitle: "Understanding how OSHA regulatory environments and establishment characteristics relate to workplace injury severity can help businesses and insurance companies better assess workers' compensation risk and anticipate the potential costs associated with workplace injuries."
 author: "Salinda Tanner, Emma Messenger, Matthew Davis"
 date: last-modified
-description: "Replace with a brief description for link previews."
+description: "OSHA 2025 Summary Data https://www.osha.gov/itadata"
 ---
 
-**Narrative word count:** Replace with a number from 750 to 1,000.
+**Narrative word count:** 935
 
-::: {.callout-tip}
-This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
-:::
 
 ## The question
 
 Workplace injuries create large costs for businesses, employees and workers compensation insurance providers. Understanding what predictors influence the number of days employees miss work following an injury can be helpful for businesses and workers compensation providers to be able to predict costs. 
-This data set (cite?) includes business level data for businesses throughout the United States (?), providing establishment type, size, regulatory environment and employee hours worked.  This data set does not provide data from every business, business size or industry in the United States. Some businesses are exempt from OSHA required record keeping. This includes small businesses, low-hazardous industries and some public-sector workplaces.
+OSHA's 2025 summary data set includes business level data for businesses throughout the United States, providing establishment type, size, regulatory environment and employee hours worked.  This data set does not provide data from every business, business size or industry in the United States. Some businesses are exempt from OSHA required record keeping. This includes small businesses, low-hazardous industries and some public-sector workplaces.
 
 ## What the baseline shows
 
-**Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
 
 
 ```{r}
@@ -146,8 +142,6 @@ p1 / p2 / p3
 
 ## Going beyond the baseline
 
-**Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
-
 
 ### Log Transformations and Categorical Variables
 
@@ -252,9 +246,8 @@ $$
 $$
 
 
-### Categorical Variables
+### Cross Validation for Better Fit
 
-Cross Validation for Better Fit
 
 ```{r}
 # Analysis code for this part.
@@ -433,7 +426,6 @@ Details are in the [AI-use record](ai-use.qmd).
 
 ## What this means
 
-**Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.**
 
 The coefficient for regulation level 2, states with full OSHA state plans, is -0.41603. This indicates that establishments in this category have approximately 34.0% lower predicted days away from work than establishments in level 1 after controlling for the other variables.
 The coefficient for regulation level 3 is 0.47340. Establishments in level 3 states, those with public sector only plans, have approximately 60.5% higher predicted days away from work than establishments in level 1 states after controlling for the other variables.
@@ -451,14 +443,8 @@ This model would be effective at predicting the number of days away from work a 
 
 ## Data and code
 
-- **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
-- **Repository:** Replace with your repository URL.
+- **Data:** https://www.osha.gov/itadata
+- **Repository:** https://github.com/emmasuemessenger-star/330-Final-Project.git
 - [AI-use record](ai-use.qmd)
-- **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
 
-
-
-Column Header | Column Header 2 | Name
----|---|---
-Hello | Hello | Matthew 
 
