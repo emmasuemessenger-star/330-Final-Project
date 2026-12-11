@@ -414,7 +414,61 @@ The box plots depict the differences in RMSE among the candidate models. They sh
 
 ```{r}
 # Implement the verified extension or show its most useful result.
+
+#| echo: true
+
+#| echo: true
+
+set.seed(331)
+
+# Get the original data used in the regression
+model_data <- data_group[
+  as.numeric(rownames(model.frame(full_model))),
+]
+
+# Calculate original prediction error
+original_predictions <- predict(full_model, newdata = model_data)
+
+original_rmse <- sqrt(mean(
+  (model_data$total_dafw - expm1(original_predictions))^2
+))
+
+# Calculate permutation importance
+predictors <- c(
+  "total_hours_worked",
+  "establishment_type",
+  "Size",
+  "regulation_level"
+)
+
+importance <- sapply(predictors, function(variable) {
+
+  shuffled <- model_data
+
+  shuffled[[variable]] <- sample(shuffled[[variable]])
+
+  predictions <- predict(full_model, newdata = shuffled)
+
+  shuffled_rmse <- sqrt(mean(
+    (model_data$total_dafw - expm1(predictions))^2
+  ))
+
+  shuffled_rmse - original_rmse
+})
+
+round(sort(importance, decreasing = TRUE), 3)
+
+sqrt(mean(
+  (model_data$total_dafw - expm1(fitted(full_model)))^2
+))
+
 ```
+
+AI was used to implement permutation importance, a technique that evaluates predictor contributions by randomly shuffling each variable and measuring the resulting change in root mean squared error (RMSE).
+
+Total hours worked had the greatest impact on RMSE (4.595 days), followed by company size (2.107), regulation level (0.819), and establishment type (-0.025). These results suggest that hours worked contributed most to model predictions, although the single-permutation, training-data analysis is exploratory.
+
+**Verification:** The original RMSE was independently recalculated using fitted values, confirming a result of 433.508 days. Repeating the analysis with a different random seed (331 versus 330) produced the same predictor ranking, supporting consistency across both runs. However, these checks do not establish out-of-sample predictive importance.
 
 Details are in the [AI-use record](ai-use.qmd).
 
