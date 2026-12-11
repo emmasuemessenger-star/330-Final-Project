@@ -91,21 +91,57 @@ summary(base_model_dafw)
 
 ```{r}
 # Show a primary figure or table only if it helps answer the question.
+#| fig-width: 10
+#| fig-height: 12
+
 p1 <- data_group |> ggplot(
     aes(total_hours_worked, total_dafw)) +
-    geom_point(alpha = 0.3, size = 1) + 
-    labs(title = "Total Hours Worked vs. Total Days Away From Work") + 
-    theme_minimal()
-p2 <- data_group |> ggplot(aes(total_dafw)) + 
-    geom_histogram() + 
-    labs(title = "Total Days Away From Work (Company Total)") + 
-    theme_minimal()
-p3 <- data_group |> ggplot(aes(total_hours_worked)) + 
-    geom_histogram() + 
-    labs(title = "Total Hours Worked (Company Total)") + 
-    theme_minimal()
+    geom_point(alpha = 0.3, size = 1) +
+    labs(
+      title = "Total Hours Worked vs. Days Away From Work",
+      x = "Total Hours Worked",
+      y = "Total Days Away From Work"
+    ) +
+    scale_x_continuous(labels = scales::label_number(scale = 1e-9, suffix = "B")) +
+    theme_minimal() +
+    theme(
+      axis.title = element_text(size = 10),
+      plot.title = element_text(size = 12),
+      plot.margin = margin(10, 10, 20, 10)
+    )
+
+p2 <- data_group |> ggplot(aes(total_dafw)) +
+    geom_histogram() +
+    labs(
+      title = "Distribution of Days Away From Work",
+      x = "Total Days Away From Work",
+      y = "Number of Establishments"
+    ) +
+    theme_minimal() +
+    theme(
+      axis.title = element_text(size = 10),
+      plot.title = element_text(size = 12),
+      plot.margin = margin(20, 10, 20, 10)
+    )
+
+p3 <- data_group |> ggplot(aes(total_hours_worked)) +
+    geom_histogram() +
+    labs(
+      title = "Distribution of Total Hours Worked",
+      x = "Total Hours Worked",
+      y = "Number of Establishments"
+    ) +
+    scale_x_continuous(labels = scales::label_number(scale = 1e-9, suffix = "B")) +
+    theme_minimal() +
+    theme(
+      axis.title = element_text(size = 10),
+      plot.title = element_text(size = 12),
+      plot.margin = margin(20, 10, 10, 10)
+    )
 
 p1 / p2 / p3
+
+
 ```
 
 ## Going beyond the baseline
@@ -128,12 +164,20 @@ level 1 was states that have additional state-specific requirements which includ
 
 ```{r}
 # Analysis code for this part.
+#| fig-width: 12
+#| fig-height: 6
+
 full_model <- lm(
-    log1p(total_dafw) ~ log1p(total_hours_worked) + factor(establishment_type) + factor(Size) + factor(regulation_level), 
+    log1p(total_dafw) ~ log1p(total_hours_worked) +
+      factor(establishment_type) + factor(Size) +
+      factor(regulation_level),
     data_group
-    )
+)
 summary(full_model)
 confint(full_model)
+
+
+# Descriptive labels for categorical variables
 
 plot_data <- data_group |>
   pivot_longer(
@@ -142,16 +186,46 @@ plot_data <- data_group |>
     values_to = "color_group"
   )
 
-plot_data |> ggplot(aes(log1p(total_hours_worked),log1p(total_dafw), color = factor(color_group))) +
+plot_data |> ggplot(
+  aes(
+    log1p(total_hours_worked),
+    log1p(total_dafw),
+    color = factor(color_group)
+  )) +
   geom_point(alpha = 0.5) +
-  facet_wrap(~color_variable, 
-  labeller = as_labeller(c(
-    establishment_type = "Establishment Type", 
-    regulation_level = "Regulation Level", 
-    Size = "Company Size"
-  ))) +
-  labs(title = "Total Hours Worked vs. Days Away From Work (log scale)")+
-  theme_minimal()
+  facet_wrap(
+    ~color_variable,
+    labeller = as_labeller(c(
+      establishment_type = "Establishment Type",
+      regulation_level = "Regulation Level",
+      Size = "Company Size"
+    ))
+  ) +
+  labs(
+    title = "Hours Worked vs. Days Away From Work",
+    x = "ln(Total Hours Worked + 1)",
+    y = "ln(Total Days Away From Work + 1)",
+    color = "Category Code",
+    caption = paste(
+      "Establishment: 1 = Non-Government, 2 = State, 3 = Local",
+      "Regulation: 1 = Additional State Requirements, 2 = Full State Plan,",
+      "3 = Public-Sector-Only, 4 = Federal OSHA",
+      "Size: 1 = Under 20, 2 = 20-249, 21 = 20-99,",
+      "22 = 100-249, 3 = 250+",
+      sep = "\n"
+    )
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(size = 14),
+    axis.title = element_text(size = 10),
+    strip.text = element_text(size = 11, face = "bold"),
+    plot.caption = element_text(size = 8, hjust = 0),
+    legend.position = "right"
+  )
+
+
+
 ```
 
 This graph shows that as hours worked (company total) increases, so do days away from work. 
@@ -299,18 +373,50 @@ model_comparison
 ```
 
 ```{r}
-cv_long <- cv_results |> 
-    select(starts_with("rmse_")) |> 
+
+#| fig-width: 10
+#| fig-height: 6
+
+cv_long <- cv_results |>
+    select(starts_with("rmse_")) |>
     pivot_longer(
-        cols = everything(), 
-        names_to = "model", 
+        cols = everything(),
+        names_to = "model",
         values_to = "RMSE"
+    ) |>
+    mutate(
+        model = factor(
+            model,
+            levels = c(
+                "rmse_mod1", "rmse_mod2", "rmse_mod3",
+                "rmse_mod4", "rmse_mod5", "rmse_mod6",
+                "rmse_mod7", "rmse_full"
+            ),
+            labels = c(
+                "Model 1", "Model 2", "Model 3",
+                "Model 4", "Model 5", "Model 6",
+                "Model 7", "Full Model"
+            )
+        )
     )
 
+cv_long |>
+    ggplot(aes(x = model, y = RMSE)) +
+    geom_boxplot(fill = "#287C91", alpha = 0.7) +
+    labs(
+        title = "Comparison of Model Prediction Errors",
+        subtitle = "Distribution of RMSE Across Cross-Validation Runs",
+        x = "Statistical Model",
+        y = "Root Mean Squared Error (Days Away From Work)"
+    ) +
+    theme_minimal() +
+    theme(
+        plot.title = element_text(size = 14),
+        plot.subtitle = element_text(size = 10),
+        axis.title = element_text(size = 11),
+        axis.text.x = element_text(size = 10)
+    )
 
-cv_long |> ggplot(
-    aes(x = model, y = RMSE)) + 
-        geom_boxplot()
 ```
 
 The box plots depict the differences in RMSE among the candidate models. They show that there is not a significant difference in RMSE between the different models though model 6 has the lowest RMSE.
