@@ -20,8 +20,8 @@ Emmma Messenger, Salinda Tanner, Matthew Davis
 Can we predict the number of days off from work or reassigned from workplace data? 
 
 ---
-title: "Replace with a specific, informative title"
-subtitle: "Replace with one sentence that tells readers why the question matters"
+title: "Predicting Workplace Injury Severity: The Relationship Between OSHA Regulations and Days Away From Work"
+subtitle: "Understanding how OSHA regulatory environments and establishment characteristics relate to workplace injury severity can help businesses and insurance companies better assess workers' compensation risk and anticipate the potential costs associated with workplace injuries."
 author: "Salinda Tanner, Emma Messenger, Matthew Davis"
 date: last-modified
 description: "Replace with a brief description for link previews."
@@ -40,6 +40,10 @@ This template suggests one way to tell the story. You may rename, combine, or re
 ## What the baseline shows
 
 **Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
+
+Workplace injuries create large costs for businesses, employees and workers compensation insurance providers. Understanding what predictors influence the number of days employees miss work following an injury can be helpful for businesses and workers compensation providers to be able to predict costs. 
+This data set (cite?) includes business level data for businesses throughout the United States (?), providing establishment type, size, regulatory environment and employee hours worked.  This data set does not provide data from every business, business size or industry in the United States. Some businesses are exempt from OSHA required record keeping. This includes small businesses, low-hazardous industries and some public-sector workplaces.
+
 
 ```{r}
 # Load packages and data, document preparation, and fit the baseline.
@@ -116,13 +120,16 @@ p1 / p2 / p3
 
 **Present one method and its most useful evidence.**
 
-Both total_dafw and total_hours_worked were very skewed left, so we did a log1p transform to fix this. 
+The graph above illustrates the distribution of days away from work across establishments. The data is highly skewed, meaning that most establishments experience relatively few days away from work, while a smaller number experience substantially more. Because of this skewness, we applied a logarithmic transformation using log⁡(1+DAFW). This transformation reduces the influence of extreme observations and makes the distribution more suitable for linear regression analysis.
+
 
 There are a lot of variables that could impact a company's injury rates, and injury outcomes, so we picked 
 some categories to regress our data on. 
  - Company Size (20 or less, 20-99, 100-249, 250+)
  - Company Type (Gov't, Local Gov't, Private)
- - Regulation Level (States were assigned a Regulation Level 1-4 based on AI's analysis of their safety standards, generally in the groups: High Above OSHA, Above OSHA, OSHA, Below OSHA)
+ - Regulation Level (States were assigned a Regulation Level 1-4 based on AI's analysis of their safety standards, generally in the groups: High Above OSHA, Above OSHA, OSHA, Below OSHA). More specifically, our regulatory categories were defined as the following:
+level 1 was states that have additional state-specific requirements which includes CA, OR, WA, MN. Level 2 is for states with full OSHA state plans which includes AK, AZ, HI, IN, IA, KY, MD, MI, NV, NM, NC, SC, TN, UT, VT, VA, WY. Level 3 states have public sector only state plans including CT, IL, ME, MA, NJ, NY. Level 4 is for states that only have federal OSHA state plans which includes AL, AR, CO, DE, FL, GA, ID, KS, LA, MS, MO, MT, NE, NH, ND, OH, OK, PA, RI, SD, TX, WV, WI. Though it is slightly simplified, level 1 is the most strict and level 4 is the least strict.
+
 
 ```{r}
 # Analysis code for this part.
@@ -151,6 +158,11 @@ plot_data |> ggplot(aes(log1p(total_hours_worked),log1p(total_dafw), color = fac
   labs(title = "Total Hours Worked vs. Days Away From Work (log scale)")+
   theme_minimal()
 ```
+
+This graph shows that as hours worked (company total) increases, so do days away from work. 
+
+Establishment type and regulation type does not really show any trends. There does appear to be a correlation between size of companies and days away from work, which is reasonable given that larger companies tend to have more employees who work more hours. 
+
 
 ## Our Model
 
@@ -309,6 +321,8 @@ cv_long |> ggplot(
         geom_boxplot()
 ```
 
+The box plots depict the differences in RMSE among the candidate models. They show that there is not a significant difference in RMSE between the different models though model 6 has the lowest RMSE.
+
 ## A new direction with AI
 
 **Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
@@ -322,6 +336,20 @@ Details are in the [AI-use record](ai-use.qmd).
 ## What this means
 
 **Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.**
+
+The coefficient for regulation level 2, states with full OSHA state plans, is -0.41603. This indicates that establishments in this category have approximately 34.0% lower predicted days away from work than establishments in level 1 after controlling for the other variables.
+The coefficient for regulation level 3 is 0.47340. Establishments in level 3 states, those with public sector only plans, have approximately 60.5% higher predicted days away from work than establishments in level 1 states after controlling for the other variables.
+The coefficient for regulation level 4 states is -0.56436.Establishments in level 4 regulation states have approximately 43.1% lower predicted days away from work than establishments in level 1 after controlling for the other variables. 
+All three of these coefficients are statistically significant at the 0.001 level. This suggests that regulatory classification is associated with differences in workplace injury outcomes. However, this does not establish that one regulatory level causes more or fewer injuries.
+It is interesting that only states with public sector only state OSHA plans have an increase in predicted number of days away from due to injury. It would have made sense that levels 2, 3 and 4 would all have an increase in predicted number of days away from work compared to the reference level, level 1, because of their strict state OSHA plans.
+
+All predictors appeared statistically significant when using our (what model?) except for type 3 size establishments when predicting the number of days away from work. 
+
+
+The results of the cross-validated RMSE and other model metrics show that the eight models have relatively similar RMSE values, indicating that their predictive accuracy is comparable. Model #6 and the full model perform best overall, with adjusted R-squared values of approximately 0.126. Model #6 has the lowest BIC and RMSE, while the full model has the lowest AIC. These results suggest that adding more variables provides some improvement in explanatory power, but does not dramatically improve predictive accuracy. Model #6 would be our model of choice due to its predictive power and simplicity. Model #6 includes the size of an establishment as well as the level of regulation the state the establishment is in, as predictors.
+
+This model would be effective at predicting the number of days away from work a company will predict across the United States. It does not predict the likelihood of an individual employee experiencing days away from work.
+
 
 ## Data and code
 
